@@ -1,0 +1,437 @@
+import React, { useState } from 'react';
+// Import d'exemple pour un logo et une vidéo (adapte le chemin si besoin)
+import logo from '/ChatGPT Image Apr 11, 2025, 03_41_02 PM.png';
+import demoVideo from '/botler-demo-video.mp4';
+import { ArrowRight, Mail, Phone, CheckCircle } from 'lucide-react';
+import { useTranslation } from '../hooks/useTranslation';
+
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzjafCmJHpwffSjCKasucG0JakGT_jrY6y7XcAjz3RTDkw1uY6fKUV8pjJWvsL6wfaj/exec'
+
+const Contact = () => {
+  const { t } = useTranslation();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [formData, setFormData] = useState({
+    nom: '',
+    prenom: '',
+    email: '',
+    telephone: '',
+    entreprise: '',
+    secteur: '',
+    typeProjet: '',
+    message: '',
+    budget: '',
+    delai: ''
+  });
+
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const secteurs = [
+    t('home.sectors.tourisme.name').charAt(0).toUpperCase() + t('home.sectors.tourisme.name').slice(1).toLowerCase(),
+    t('home.sectors.viticulture.name').charAt(0).toUpperCase() + t('home.sectors.viticulture.name').slice(1).toLowerCase(),
+    t('home.sectors.restaurants.name').charAt(0).toUpperCase() + t('home.sectors.restaurants.name').slice(1).toLowerCase(),
+    t('home.sectors.boulangerie.name').charAt(0).toUpperCase() + t('home.sectors.boulangerie.name').slice(1).toLowerCase(),
+    t('home.sectors.immobilier.name').charAt(0).toUpperCase() + t('home.sectors.immobilier.name').slice(1).toLowerCase(),
+    t('home.sectors.hebergements.name').charAt(0).toUpperCase() + t('home.sectors.hebergements.name').slice(1).toLowerCase(),
+    t('general.other', 'Autre').charAt(0).toUpperCase() + t('general.other', 'Autre').slice(1).toLowerCase()
+  ];
+
+
+  const delais = [
+    t('contact.form_section.form.deadlines.urgent', 'Urgent (moins d\'1 semaine)'),
+    t('contact.form_section.form.deadlines.fast', 'Rapide (1-2 semaines)'),
+    t('contact.form_section.form.deadlines.standard', 'Standard (1 mois)'),
+    t('contact.form_section.form.deadlines.flexible', 'Flexible (plus d\'1 mois)')
+  ];
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    try {
+      // Envoi direct des données du formulaire avec une structure compatible avec Apps Script
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors', // Nécessaire pour Google Apps Script
+        cache: 'no-cache',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+
+      console.log('Formulaire envoyé:', formData); // Pour le débogage
+      setIsSubmitted(true);
+    } catch (err) {
+      setError(t('contact.form_section.form.error', 'Une erreur est survenue lors de l\'envoi du formulaire. Veuillez réessayer.'));
+      console.error('Erreur lors de l\'envoi:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (isSubmitted) {
+    return (
+      <div className="fade-in">
+        <section className="botler-bg-cream section-padding">
+          <div className="container-max text-center">
+            <div className="max-w-2xl mx-auto">
+              <div className="w-20 h-20 botler-bg-navy rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle className="w-10 h-10 text-white" />
+              </div>
+              <h1 className="text-4xl font-bold botler-text-navy mb-4">
+                {t('contact.thank_you.title', 'Merci pour votre message !')}
+              </h1>
+              <p className="text-xl text-gray-700 mb-8">
+                {t('contact.thank_you.message', 'Nous avons bien reçu votre demande et nous vous répondrons dans les plus brefs délais.')}
+              </p>
+              <div className="bg-white p-6 rounded-lg shadow-sm">
+                <h3 className="font-semibold botler-text-navy mb-4">{t('contact.thank_you.next_steps.title', 'Prochaines étapes')}</h3>
+                <ul className="text-left space-y-2 text-gray-600">
+                  <li>📞 {t('contact.thank_you.next_steps.steps.0', 'Nous vous contacterons sous 24h pour discuter de votre projet')}</li>
+                  <li>🎯 {t('contact.thank_you.next_steps.steps.1', 'Nous établirons ensemble un cahier des charges précis')}</li>
+                  <li>🚀 {t('contact.thank_you.next_steps.steps.2', 'Nous mettrons en place votre solution rapidement')}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fade-in">
+
+
+
+
+      {/* Contact Form Section */}
+      <section className="section-padding bg-white">
+        <div className="container-max">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            {/* Informations de contact */}
+            <div className="space-y-8">
+              <div>
+                <h2 className="text-2xl font-bold botler-text-navy mb-6">
+                  {t('contact.form_section.title', 'Parlons de votre projet')}
+                </h2>
+                <p className="text-gray-600 mb-8">
+                  {t('contact.form_section.description', 'Notre équipe d\'experts est là pour vous accompagner dans la création de votre chatbot personnalisé.')}
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 botler-bg-navy rounded-full flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold botler-text-navy mb-1">{t('contact.form_section.contact_info.phone_title', 'Téléphone')}</h3>
+                    <p className="text-gray-600">{t('contact.form_section.contact_info.phone_number', '01 86 26 03 90')}</p>
+                    <p className="text-sm text-gray-500">{t('contact.form_section.contact_info.phone_hours', 'Lun-Ven 9h-18h')}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 botler-bg-navy rounded-full flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold botler-text-navy mb-1">{t('contact.form_section.contact_info.email_title', 'Email')}</h3>
+                    <p className="text-gray-600">{t('contact.form_section.contact_info.email_address', 'maeva@lebotler.com')}</p>
+                    <p className="text-sm text-gray-500">{t('contact.form_section.contact_info.email_response', 'Réponse sous 2h')}</p>
+                  </div>
+                </div>
+
+                {/* Bouton de prise de rendez-vous Maeva */}
+                <div className="pt-2">
+                  <a
+                    href="https://calendar.app.google/RYQUbDAFbgv89eF28"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow transition-colors text-lg mt-2"
+                  >
+                    📅 Prendre rendez-vous avec nous
+                  </a>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h3 className="font-semibold botler-text-navy mb-4 flex items-center">
+                  <CheckCircle className="w-5 h-5 mr-2 text-green-600" />
+                  {t('contact.form_section.process.title', 'Processus rapide')}
+                </h3>
+                <ul className="space-y-2 text-gray-600">
+                  <li>• {t('contact.form_section.process.points.0', 'Réponse sous 24h garantie')}</li>
+                  <li>• {t('contact.form_section.process.points.1', 'Devis personnalisé gratuit')}</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Formulaire */}
+            <div className="lg:col-span-2">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="prenom" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.firstname', 'Prénom')} *
+                    </label>
+                    <input
+                      type="text"
+                      id="prenom"
+                      name="prenom"
+                      required
+                      value={formData.prenom}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder={t('contact.form_section.form.firstname', 'Prénom')}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="nom" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.lastname', 'Nom')} *
+                    </label>
+                    <input
+                      type="text"
+                      id="nom"
+                      name="nom"
+                      required
+                      value={formData.nom}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder={t('contact.form_section.form.lastname', 'Nom')}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.email', 'Email professionnel')} *
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="votre.email@entreprise.com"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="telephone" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.phone', 'Téléphone')}
+                    </label>
+                    <input
+                      type="tel"
+                      id="telephone"
+                      name="telephone"
+                      value={formData.telephone}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="+33 1 23 45 67 89"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="entreprise" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.company', 'Entreprise')} *
+                    </label>
+                    <input
+                      type="text"
+                      id="entreprise"
+                      name="entreprise"
+                      required
+                      value={formData.entreprise}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Ex: Boulangerie Dupont"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="secteur" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.sector', 'Secteur d\'activité')} *
+                    </label>
+                    <select
+                      id="secteur"
+                      name="secteur"
+                      required
+                      value={formData.secteur}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="">{t('contact.form_section.form.select_sector', 'Sélectionnez un secteur')}</option>
+                      {secteurs.map((secteur, index) => (
+                        <option key={index} value={secteur}>{secteur}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="typeProjet" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.project_type', 'Type de projet')} *
+                    </label>
+                    <select
+                      id="typeProjet"
+                      name="typeProjet"
+                      required
+                      value={formData.typeProjet}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="">{t('contact.form_section.form.select_project_type', 'Sélectionnez un type de projet')}</option>
+                      <option value="Bot">{t('contact.form_section.form.project_types.bot', 'Chatbot')}</option>
+                      <option value="Site">{t('contact.form_section.form.project_types.website', 'Site web')}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="delai" className="block text-sm font-medium botler-text-navy mb-2">
+                      {t('contact.form_section.form.deadline', 'Échéance')}
+                    </label>
+                    <select
+                      id="delai"
+                      name="delai"
+                      value={formData.delai}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="">{t('contact.form_section.form.select_deadline', 'Sélectionnez une échéance')}</option>
+                      {delais.map((delai, index) => (
+                        <option key={index} value={delai}>{delai}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="message" className="block text-sm font-medium botler-text-navy mb-2">
+                    {t('contact.form_section.form.description', 'Description de votre projet')} *
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={6}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder={t('contact.form_section.form.description_placeholder', 'Décrivez votre projet en quelques mots...')}
+                  />
+                </div>
+
+                <div className="text-sm text-gray-600">
+                  {t('contact.form_section.form.privacy_notice', 'En soumettant ce formulaire, vous acceptez que vos données soient traitées conformément à notre politique de confidentialité.')}
+                </div>
+
+                {error && (
+                  <div className="text-red-500 text-sm mb-4">
+                    {error}
+                  </div>
+                )}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full btn-botler-primary flex items-center justify-center text-lg py-4 disabled:opacity-50"
+                >
+                  {loading ? t('contact.form_section.form.loading', 'Envoi en cours...') : t('contact.form_section.form.submit_button', 'Envoyer')}
+                  {!loading && <ArrowRight className="w-5 h-5 ml-2" />}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="section-padding botler-bg-cream">
+        <div className="container-max">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold botler-text-navy mb-4">
+              {t('contact.faq.title', 'Questions fréquentes')}
+            </h2>
+            <p className="text-xl text-gray-600">
+              {t('contact.faq.subtitle', 'Tout ce que vous devez savoir sur nos services')}
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold botler-text-navy mb-2">
+                  {t('contact.faq.questions.0.question', 'Combien coûte un chatbot personnalisé ?')}
+                </h3>
+                <p className="text-gray-600">
+                  {"Nos forfaits commencent à partir de 9€/mois. Consultez la page Tarifs pour tous les détails."}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold botler-text-navy mb-2">
+                  {t('contact.faq.questions.1.question', 'Combien de temps faut-il pour déployer un chatbot ?')}
+                </h3>
+                <p className="text-gray-600">
+                  {"La création du chatbot peut prendre 24h max (hors week-end). Vous pouvez ensuite l'installer sur votre site en 5 minutes : c'est très simple !"}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold botler-text-navy mb-2">
+                  {t('contact.faq.questions.2.question', 'Quelles sont les données nécessaires ?')}
+                </h3>
+                <p className="text-gray-600">
+                  {t('contact.faq.questions.2.answer', 'Nous avons besoin de documents décrivant vos services, votre entreprise, et les questions fréquentes de vos clients. Plus vous fournissez d\'informations, plus votre chatbot sera performant.')}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold botler-text-navy mb-2">
+                  {t('contact.faq.questions.3.question', 'Est-ce que je peux personnaliser l\'apparence du chatbot ?')}
+                </h3>
+                <p className="text-gray-600">
+                  {t('contact.faq.questions.3.answer', 'Oui, tous nos chatbots sont entièrement personnalisables pour correspondre à votre charte graphique et à l\'identité de votre marque.')}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold botler-text-navy mb-2">
+                  {t('contact.faq.questions.4.question', "Comment le chatbot s'intègre-t-il à mon site ?")}
+                </h3>
+                <p className="text-gray-600">
+                  {"L'intégration est simple et rapide avec un snippet de code à insérer dans votre site. Une intégration sur votre site est possible uniquement sur demande spécifique."}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold botler-text-navy mb-2">
+                  {t('contact.faq.questions.5.question', 'Offrez-vous un support technique ?')}
+                </h3>
+                <p className="text-gray-600">
+                  {t('contact.faq.questions.5.answer', 'Oui, tous nos forfaits incluent un support technique et des mises à jour régulières. Nous assurons également une formation complète pour vous permettre de gérer votre chatbot en toute autonomie.')}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Contact;

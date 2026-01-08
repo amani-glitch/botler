@@ -1,0 +1,280 @@
+/* Overlay de blocage pour le consentement des cookies */
+.cookie-consent-blocker {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease-in-out;
+  pointer-events: none !important;
+  touch-action: none !important;
+  overflow: hidden !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.cookie-consent-blocker__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(3, 2, 89, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none !important;
+  cursor: not-allowed;
+}
+
+.cookie-consent-blocker__content {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  max-width: 600px;
+  width: calc(100% - 2rem);
+  animation: slideUp 0.4s ease-out;
+  pointer-events: auto !important;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cookie-consent-blocker__card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  border: 3px solid #f7c00a;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.cookie-consent-blocker__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #030259;
+  margin: 0 0 1rem 0;
+  line-height: 1.3;
+}
+
+.cookie-consent-blocker__message {
+  font-size: 1rem;
+  color: #4b5563;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.5;
+}
+
+.cookie-consent-blocker__instruction {
+  font-size: 1rem;
+  color: #030259;
+  margin: 0 0 1.25rem 0;
+  line-height: 1.5;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.cookie-consent-blocker__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-radius: 0.5rem;
+  margin: 0 0 1rem 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.cookie-consent-blocker__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.cookie-consent-blocker__waiting {
+  display: none;
+}
+
+.cookie-consent-blocker__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid #e5e7eb;
+  border-top-color: #030259;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive mobile */
+@media (max-width: 640px) {
+  .cookie-consent-blocker {
+    padding: 0.5rem;
+  }
+
+  .cookie-consent-blocker__card {
+    padding: 1.5rem;
+    border-radius: 1rem;
+  }
+
+  .cookie-consent-blocker__title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .cookie-consent-blocker__message {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .cookie-consent-blocker__instruction {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cookie-consent-blocker__note {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cookie-consent-blocker__icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .cookie-consent-blocker__waiting {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* S'assurer que Tarteaucitron est au-dessus du blocker mais SOUS le header */
+#tarteaucitronRoot,
+#tarteaucitronAlertBig,
+.tarteaucitronAlertBig,
+#tarteaucitronAlertSmall,
+.tarteaucitronAlertSmall,
+.tarteaucitronAlertBigWrapper {
+  z-index: 99999999 !important;
+  position: fixed !important;
+  top: 80px !important; /* Sous le header (header ~60-80px) */
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  max-width: 100vw !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+
+#tarteaucitronIcon,
+.tarteaucitronIcon {
+  z-index: 99999999 !important;
+  position: fixed !important;
+}
+
+/* Améliorer la visibilité des boutons Tarteaucitron */
+.tarteaucitronAllow,
+.tarteaucitronDeny,
+.tarteaucitronAllowAll,
+.tarteaucitronDenyAll,
+.tarteaucitronSave,
+.tarteaucitronCloseAlert,
+#tarteaucitronCloseAlert {
+  z-index: 10000000 !important;
+  position: relative !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* S'assurer que le header reste accessible ET AU-DESSUS DU VOILE */
+header {
+  z-index: 100000000 !important;
+  position: sticky !important;
+  top: 0 !important;
+  pointer-events: auto !important;
+  background: white !important;
+}
+
+header * {
+  pointer-events: auto !important;
+  z-index: inherit !important; /* Hériter du z-index du parent */
+}
+
+header button,
+header a,
+header input,
+header select,
+header nav,
+header nav * {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+}
+
+/* Menu déroulant du header - s'assurer qu'il s'affiche correctement */
+header div[class*="absolute"],
+header .dropdown-menu,
+header .menu-dropdown {
+  z-index: 100000001 !important; /* Au-dessus du header lui-même */
+  pointer-events: auto !important;
+  position: absolute !important;
+  background: white !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e5e7eb !important;
+  padding: 0.75rem 1rem !important;
+}

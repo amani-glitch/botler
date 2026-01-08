@@ -1,0 +1,1083 @@
+:root {
+  --botler-navy: #030259;
+  --botler-navy-soft: rgba(3, 2, 89, 0.65);
+  --botler-blue: #2c51b9;
+  --botler-gold: #f7c00a;
+  --botler-gold-soft: #ffe59f;
+  --botler-cream: #fff8e5;
+  --botler-cream-strong: #ffe5b3;
+  --botler-cloud: #f2f4ff;
+  --botler-text: #030259;
+  --botler-muted: rgba(3, 2, 89, 0.7);
+  --botler-border: rgba(3, 2, 89, 0.08);
+  --botler-card-bg: #ffffff;
+  --botler-shadow: 0 25px 70px rgba(3, 2, 89, 0.08);
+  --botler-gradient-hero: linear-gradient(135deg, #030259 0%, #1c2f8d 55%, #f7c00a 100%);
+  --botler-gradient-accent: linear-gradient(135deg, #f7c00a 0%, #ffda4d 100%);
+  --botler-gradient-soft: linear-gradient(150deg, #fff9e8 0%, #fff3c7 55%, #eef2ff 100%);
+  --botler-gradient-sand: linear-gradient(140deg, rgba(247, 192, 10, 0.08), #fff8e5 45%, rgba(3, 2, 89, 0.06));
+}
+
+/* Forcer le chatbot à rester un petit cercle en bas à droite */
+/* Styles pour les sections */
+/* ... other styles ... */
+/* Masque toute image du logo ChatGPT qui serait injectée directement dans le body (hors header) */
+body > img[src*="ChatGPT Image"] {
+  display: none !important;
+}
+/* Masque toute image du logo ChatGPT qui serait injectée directement dans le body (hors header) */
+body > img[src*="ChatGPT Image"] {
+  display: none !important;
+}
+
+/* Styles pour améliorer la responsivité globale */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Fluid typography */
+.fluid-text-sm {
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+}
+
+.fluid-text-base {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+}
+
+.fluid-text-lg {
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+}
+
+.fluid-text-xl {
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+}
+
+.fluid-text-2xl {
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 1.875rem);
+}
+
+.fluid-text-3xl {
+  font-size: clamp(1.875rem, 1.6rem + 1.3vw, 2.25rem);
+}
+
+.fluid-text-4xl {
+  font-size: clamp(2.25rem, 2rem + 1.5vw, 3rem);
+}
+
+/* Images responsives */
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Espacement responsive */
+.section-padding-responsive {
+  padding-top: clamp(2rem, 5vw, 5rem);
+  padding-bottom: clamp(2rem, 5vw, 5rem);
+}
+
+/* Amélioration de l'accessibilité sur mobile */
+@media (max-width: 640px) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Fix pour la hauteur de viewport sur les mobiles */
+.min-h-screen {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: stretch;
+}
+
+/* Optimisations supplémentaires pour mobile */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+
+body {
+  position: relative;
+  -webkit-text-size-adjust: 100%;
+  font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+  color: var(--botler-muted);
+  background: var(--botler-gradient-soft);
+  min-height: 100vh;
+}
+
+h1, h2, h3,
+.font-display {
+  font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+  color: var(--botler-navy);
+  letter-spacing: -0.01em;
+}
+
+
+:where(p, li, span) {
+  color: inherit;
+}
+
+a {
+  color: var(--botler-blue);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--botler-gold);
+}
+
+.page-shell {
+  position: relative;
+  padding: clamp(2rem, 4vw, 4rem) 0;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.page-shell__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(140deg, rgba(3, 2, 89, 0.05), transparent 45%),
+    radial-gradient(circle at 82% 15%, rgba(247, 192, 10, 0.15), transparent 60%);
+  opacity: 0.9;
+}
+
+.page-shell__content {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+}
+
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 4rem);
+  width: 100%;
+}
+
+.page-layout > * {
+  width: 100%;
+}
+
+/* Améliorer la taille des éléments tactiles */
+button, a, .btn, input[type="button"], input[type="submit"] {
+  touch-action: manipulation;
+}
+
+.home-hero-visual {
+  position: relative;
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  border-radius: 2.75rem;
+  background: transparent;
+  box-shadow: 0 32px 68px rgba(3, 2, 89, 0.18);
+  overflow: hidden;
+}
+
+.home-hero-visual__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.home-hero-visual::after {
+  content: none;
+}
+
+@media (max-width: 640px) {
+  .home-hero-visual {
+    border-radius: 2rem;
+    padding: 1.75rem;
+  }
+}
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Palette utilitaire Botler */
+.botler-bg-cream {
+  background-color: var(--botler-cream);
+}
+
+.botler-bg-navy {
+  background-color: var(--botler-navy);
+  color: #fff;
+}
+
+.botler-bg-lavender {
+  background-color: var(--botler-cloud);
+}
+
+.botler-text-navy {
+  color: var(--botler-navy);
+}
+
+.botler-text-gold {
+  color: var(--botler-gold);
+}
+
+.botler-gradient {
+  background: var(--botler-gradient-accent);
+}
+
+.botler-gradient-circle {
+  background: radial-gradient(circle, rgba(247, 192, 10, 0.25) 0%, transparent 65%);
+}
+
+/* Harmonisation des anciennes classes Tailwind codées en dur */
+.text-\[\#0E0E3C\],
+.text-\[\#030259\],
+.text-\[\#1A1A5A\],
+.text-\[\#1d4ed8\] {
+  color: var(--botler-navy) !important;
+}
+
+.border-\[\#0E0E3C\],
+.border-\[\#030259\],
+.border-\[\#1A1A5A\],
+.border-\[\#1d4ed8\] {
+  border-color: rgba(11, 31, 57, 0.2) !important;
+}
+
+.hover\:bg-\[\#0E0E3C\]:hover,
+.hover\:bg-\[\#030259\]:hover {
+  background-color: var(--botler-navy) !important;
+  color: #fff !important;
+}
+
+.hover\:text-\[\#0E0E3C\]:hover,
+.hover\:text-\[\#030259\]:hover {
+  color: var(--botler-navy) !important;
+}
+
+.text-\[\#00C6AE\],
+.text-\[\#00A98A\],
+.text-\[\#009F7A\] {
+  color: var(--botler-gold) !important;
+}
+
+.border-\[\#00C6AE\],
+.border-\[\#00A98A\],
+.border-\[\#009F7A\] {
+  border-color: rgba(247, 192, 10, 0.35) !important;
+}
+
+.bg-\[\#00C6AE\],
+.bg-\[\#00A98A\] {
+  background-color: rgba(247, 192, 10, 0.08) !important;
+}
+
+.text-\[\#F7C00A\],
+.text-\[\#FFC328\],
+.text-\[\#F59E0B\],
+.text-\[\#FDD960\] {
+  color: var(--botler-gold) !important;
+}
+
+.border-\[\#F7C00A\],
+.border-\[\#FFC328\],
+.border-\[\#F59E0B\],
+.border-\[\#FDD960\] {
+  border-color: rgba(243, 194, 96, 0.4) !important;
+}
+
+.bg-\[\#F7C00A\],
+.bg-\[\#FFC328\],
+.bg-\[\#f7c00a\],
+.hover\:bg-\[\#F7C00A\]:hover {
+  background-color: var(--botler-gold) !important;
+  color: var(--botler-navy) !important;
+}
+
+.bg-\[\#E4F2F8\],
+.bg-\[\#DCF3FF\],
+.bg-\[\#FFF1CF\],
+.bg-\[\#FFE9B3\],
+.bg-\[\#FDD960\],
+.bg-\[\#fff9ed\] {
+  background-color: var(--botler-cream) !important;
+}
+
+.border-\[\#CDB5D7\] {
+  border-color: var(--botler-border) !important;
+}
+
+.text-\[\#CDB5D7\] {
+  color: rgba(11, 31, 57, 0.65) !important;
+}
+
+.border-\[\#8C52FF\],
+.border-\[\#0095FF\],
+.border-\[\#FF8A00\],
+.border-\[\#FF5F5F\],
+.border-\[\#FF7B9C\] {
+  border-color: rgba(11, 31, 57, 0.15) !important;
+}
+
+.text-\[\#8C52FF\],
+.text-\[\#0095FF\],
+.text-\[\#FF8A00\],
+.text-\[\#FF5F5F\],
+.text-\[\#FF7B9C\] {
+  color: var(--botler-navy) !important;
+}
+
+.bg-\[\#FFE9B3\],
+.bg-\[\#FFF1CF\],
+.bg-\[\#FFF8E5\],
+.bg-\[\#DCF3FF\],
+.bg-\[\#E4F2F8\] {
+  background-color: var(--botler-cream) !important;
+}
+
+/* Animations et effets */
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.floating-animation {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Styles pour les sections */
+:where(.section-padding) {
+  width: min(1200px, 100%);
+  margin: clamp(1.5rem, 3vw, 3rem) auto;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border-radius: clamp(1.5rem, 2vw, 2.75rem);
+  background: var(--botler-card-bg);
+  box-shadow: 0 25px 70px rgba(3, 2, 89, 0.08);
+  border: 1px solid var(--botler-border);
+  position: relative;
+}
+
+.section-padding--plain,
+.section-padding.section-padding--plain,
+.section-padding.section-plain {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  width: min(1200px, 100%) !important;
+}
+
+.container-max {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Boutons Botler */
+.btn-botler-primary {
+  background-image: var(--botler-gradient-accent);
+  color: white;
+  padding: 0.85rem 2.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 18px 35px rgba(11, 31, 57, 0.15);
+}
+
+.btn-botler-primary:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 25px 45px rgba(11, 31, 57, 0.2);
+}
+
+.btn-botler-secondary {
+  background-color: transparent;
+  color: var(--botler-navy);
+  padding: 0.85rem 2.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 2px solid var(--botler-border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(11, 31, 57, 0.08);
+}
+
+.btn-botler-secondary:hover {
+  background-color: rgba(11, 31, 57, 0.04);
+  transform: translateY(-2px);
+  border-color: var(--botler-navy);
+}
+
+/* Cards avec style Botler */
+.botler-card {
+  background: var(--botler-card-bg);
+  border-radius: 1.75rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: var(--botler-shadow);
+  border: 1px solid var(--botler-border);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.botler-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(11, 31, 57, 0.15);
+}
+
+/* Maintain aligned pricing cards in "Découvrir nos bots" */
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pricing-card-header {
+  height: 12rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.pricing-card-title,
+.pricing-card-price,
+.pricing-card-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.pricing-card-title {
+  min-height: 3.25rem;
+}
+
+.pricing-card-price {
+  min-height: 3.5rem;
+}
+
+.pricing-card-note {
+  min-height: 3rem;
+}
+.pricing-card-feature {
+  display: flex;
+  align-items: flex-start;
+  min-height: 2.5rem;
+  column-gap: 0.75rem;
+}
+
+.pricing-card-feature .feature-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.2rem;
+}
+
+.pricing-card-feature .feature-text {
+  line-height: 1.45;
+}
+
+.pricing-card-features li:not(.pricing-card-feature) {
+  min-height: 2.5rem;
+}
+
+.pricing-card-features li:not(.pricing-card-feature) span {
+  line-height: 1.45;
+}
+
+.pricing-card-feature:last-child,
+.pricing-card-features li:last-child {
+  margin-bottom: 0;
+}
+
+.pricing-card {
+  gap: 1.5rem;
+}
+
+.pricing-card > *:last-child {
+  margin-top: auto;
+}
+
+.pricing-card-note {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .pricing-card-header {
+    height: auto;
+  }
+}
+
+.pricing-card-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+  justify-content: flex-start;
+}
+
+.pricing-card-features li {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: flex-start !important;
+  column-gap: 0.75rem;
+}
+
+.pricing-card-features li span {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :where(.section-padding) {
+    padding: clamp(1.5rem, 6vw, 2.5rem);
+  }
+  
+  .container-max {
+    padding: 0 1rem;
+  }
+}
+
+
+/* Améliorations design selon feedback équipe */
+
+/* Réduction des interlignes pour un design plus compact */
+.tight-leading {
+  line-height: 1.2;
+}
+
+.extra-tight-leading {
+  line-height: 1.1;
+}
+
+/* Styles pour valoriser les arguments clés */
+.highlight-stat {
+  background: var(--botler-gradient-sand);
+  border: 1px solid var(--botler-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(11, 31, 57, 0.08);
+  position: relative;
+}
+
+.highlight-stat::before {
+  content: '⭐';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 1.5rem;
+  background: var(--botler-gold);
+  color: var(--botler-navy);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.highlight-stat .stat-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--botler-navy);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.highlight-stat .stat-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(11, 31, 57, 0.75);
+}
+
+/* Amélioration des contrastes pour les sections importantes */
+.high-contrast-section {
+  background: var(--botler-gradient-hero);
+  color: white;
+  position: relative;
+}
+
+.high-contrast-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.15), transparent 60%),
+    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.12), transparent 55%);
+  pointer-events: none;
+}
+
+/* Styles pour les arguments rassurants */
+.trust-badge {
+  background: var(--botler-card-bg);
+  border: 1px solid var(--botler-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 8px 20px rgba(11, 31, 57, 0.08);
+  transition: all 0.3s ease;
+}
+
+.trust-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(11, 31, 57, 0.12);
+}
+
+.trust-badge .icon {
+  color: var(--botler-gold);
+  font-size: 1.5rem;
+}
+
+.trust-badge .text {
+  font-weight: 600;
+  color: var(--botler-navy);
+  font-size: 0.95rem;
+}
+
+/* Amélioration des titres avec plus de contraste */
+.enhanced-title {
+  background: var(--botler-gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(11, 31, 57, 0.15);
+}
+
+/* Styles pour les phrases en vert valorisées */
+.green-highlight {
+  color: var(--botler-gold);
+  font-weight: 700;
+  font-size: 1.1em;
+  text-shadow: 0 1px 2px rgba(3, 2, 89, 0.15);
+  position: relative;
+}
+
+.green-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--botler-gold) 0%, var(--botler-gold-soft) 100%);
+  border-radius: 1px;
+}
+
+/* Amélioration du footer avec plus d'espacement */
+.improved-footer {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 3px solid rgba(11, 31, 57, 0.1);
+}
+
+.botler-footer .footer-brand,
+.botler-footer .footer-description {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.botler-footer .footer-heading {
+  color: #ffffff;
+}
+
+.botler-footer .footer-bottom-text {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.botler-footer .footer-bottom-tagline {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Styles pour les boutons avec plus de contraste */
+.btn-enhanced {
+  background: var(--botler-gradient-hero);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-enhanced:hover::before {
+  left: 100%;
+}
+
+.btn-enhanced:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(11, 31, 57, 0.25);
+}
+
+/* Amélioration des témoignages */
+.enhanced-testimonial {
+  background: var(--botler-gradient-sand);
+  border-left: 4px solid rgba(11, 31, 57, 0.15);
+  padding: 2rem;
+  border-radius: 0 1rem 1rem 0;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(11, 31, 57, 0.12);
+}
+
+.enhanced-testimonial::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 4rem;
+  color: rgba(11, 31, 57, 0.15);
+  font-family: serif;
+}
+
+/* Responsive amélioré */
+@media (max-width: 768px) {
+  .highlight-stat .stat-number {
+    font-size: 2rem;
+  }
+  
+  .trust-badge {
+    padding: 0.75rem 1rem;
+  }
+  
+  .trust-badge .text {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* Améliorations pour l'alignement et les proportions des images */
+
+/* Images sectorielles avec proportions uniformes */
+.sector-image-container {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, var(--botler-cloud) 0%, var(--botler-cream) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.sector-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.sector-image:hover {
+  transform: scale(1.05);
+}
+
+/* Image principale du héros avec meilleur alignement */
+.hero-image-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.hero-main-image {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(11, 31, 57, 0.2));
+}
+
+/* Amélioration des cartes sectorielles */
+.sector-card {
+  background: var(--botler-card-bg);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(11, 31, 57, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid var(--botler-border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sector-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 45px rgba(11, 31, 57, 0.15);
+  border-color: var(--botler-cream-strong);
+}
+
+.sector-card .sector-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sector-card .sector-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+/* Responsive pour les images */
+@media (max-width: 768px) {
+  .hero-image-container {
+    min-height: 300px;
+  }
+  
+  .sector-image-container {
+    padding: 0.75rem;
+  }
+  
+  .sector-card {
+    padding: 1rem;
+  }
+}
+
+/* Amélioration de l'alignement des grilles */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+@media (max-width: 640px) {
+  .sectors-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Uniformisation des images de témoignages */
+.testimonial-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--botler-cream-strong);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Amélioration des proportions pour les vidéos */
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(11, 31, 57, 0.2);
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+.text-brand-primary {
+  color: var(--botler-navy);
+}
+
+.text-brand-accent {
+  color: var(--botler-gold);
+}
+
+.bg-brand-primary {
+  background-color: var(--botler-navy);
+  color: #fff;
+}
+
+.bg-brand-soft {
+  background-color: var(--botler-cream);
+}
+
+.border-brand-primary {
+  border-color: var(--botler-navy);
+}
+
+.border-panel {
+  border-color: rgba(3, 2, 89, 0.12);
+}
+
+.hover\:bg-brand-primary:hover {
+  background-color: var(--botler-navy);
+  color: #fff;
+}
+
+.hover\:bg-brand-soft:hover {
+  background-color: var(--botler-cream);
+}

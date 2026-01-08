@@ -1,0 +1,22 @@
+# Robots.txt pour Botler360 - Optimisé pour SEO
+User-agent: *
+Allow: /
+
+# Sitemap (avec et sans www)
+Sitemap: https://botler360.com/sitemap.xml
+Sitemap: https://www.botler360.com/sitemap.xml
+
+# Bloquer fichiers inutiles pour le SEO
+Disallow: /config/
+Disallow: /server/
+Disallow: /*.json$
+
+# Autoriser robots principaux
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Crawl sans délai pour indexation rapide
+Crawl-delay: 0

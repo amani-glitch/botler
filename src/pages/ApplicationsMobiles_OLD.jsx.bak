@@ -1,0 +1,732 @@
+import React from 'react';
+import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
+import JsonLd from '../components/JsonLd';
+import { generateServiceSchema, generateFAQSchema } from '../utils/schemaUtils';
+import { buildCanonicalUrl } from '../utils/seoUtils';
+
+const mobileAppContent = {
+  fr: {
+    hero: {
+      title: 'Votre application mobile, prête en 7 jours.',
+      subtitle: 'Pour seulement 249€.',
+      description:
+        "Une app iOS + Android professionnelle, livrée en un temps record, testée avant paiement et disponible à vie sans abonnement caché.",
+      cta: 'Demander mon application',
+      badge: 'La transition numérique, c\'est pour tout le monde.'
+    },
+    highlights: [
+      {
+        emoji: '💰',
+        title: "L'app la moins chère du marché",
+        description: '249€ pour la création. Pas d\'abonnement caché chez nous.'
+      },
+      {
+        emoji: '⚡',
+        title: 'Livraison express',
+        description: 'En ligne en une semaine maximum.'
+      },
+      {
+        emoji: '🔍',
+        title: 'Transparence totale',
+        description: 'Paiement unique pour l\'app à vie (seuls les frais officiels des stores restent à votre charge).'        
+      },
+      {
+        emoji: '✅',
+        title: 'Zéro risque',
+        description: 'Vous testez votre app réelle AVANT de payer.'
+      }
+    ],
+    benefits: {
+      title: 'Pourquoi une application mobile ?',
+      subtitle:
+        'Grâce à Botler360, plus besoin de budget de 5000+ € pour avoir votre propre application.',
+      items: [
+        {
+          emoji: '📲',
+          title: 'Push Notifications',
+          description: 'Communiquez directement avec vos clients via des notifications personnalisées.'
+        },
+        {
+          emoji: '💝',
+          title: 'Fidélisation',
+          description: 'Gardez vos clients engagés avec une présence permanente sur leur téléphone.'
+        },
+        {
+          emoji: '📴',
+          title: 'Disponibilité Offline',
+          description: 'Vos contenus accessibles même sans connexion internet.'
+        },
+        {
+          emoji: '🎨',
+          title: 'Image Professionnelle',
+          description: 'Renforcez votre crédibilité avec une application à votre marque.'
+        },
+        {
+          emoji: '🚀',
+          title: 'Accès Direct',
+          description: "Présence sur l'écran d'accueil de vos clients pour un accès instantané."        
+        },
+        {
+          emoji: '📊',
+          title: 'Meilleur Engagement',
+          description: 'Taux d\'engagement supérieur à un site web classique.'
+        }
+      ]
+    },
+    promise: {
+      title: 'Pourquoi Botler360 ?',
+      subtitle: '',
+      items: [
+        {
+          emoji: '💰',
+          title: 'Les moins chers du marché',
+          description: '249€ à vie, là où d\'autres facturent des milliers d\'euros ou des abonnements mensuels.'
+        },
+        {
+          emoji: '📱',
+          title: 'App native iOS + Android',
+          description: 'Applications compatibles avec Apple et Android.'
+        },
+        {
+          emoji: '⚡',
+          title: '1 semaine max pour la livraison',
+          description: 'Votre application prête en 7 jours maximum.'
+        },
+        {
+          emoji: '🎨',
+          title: '100% personnalisée',
+          description: 'À votre marque, vos couleurs, votre identité.'
+        },
+        {
+          emoji: '✅',
+          title: 'Testez avant de payer',
+          description: 'Vous voyez une version complète avant tout engagement financier.'
+        },
+        {
+          emoji: '🛟',
+          title: 'Support inclus',
+          description: 'Accompagnement et maintenance compris dans le prix.'
+        },
+        {
+          emoji: '🔧',
+          title: 'Technologie stable et évolutive',
+          description: 'Solution fiable et pérenne.'
+        },
+        {
+          emoji: '⭐',
+          title: 'Expérience validée',
+          description: 'Déjà utilisé par des agences, domaines viticoles, commerces, offices de tourisme...'
+        },
+        {
+          emoji: '🏆',
+          title: 'Propriété garantie',
+          description: 'Votre app est publiée sur VOS comptes stores (Apple & Google).'
+        }
+      ]
+    },
+    deliverables: {
+      title: 'Ce que vous obtenez pour 249€',
+      subtitle: 'Payé une fois. Valable à vie. Pas d\'abonnement, pas de frais cachés.',
+      items: [
+        { emoji: '🏪', text: 'Aide au déploiement App Store + Play Store' },
+        { emoji: '📲', text: 'Push notifications (500 000 / mois)' },
+        { emoji: '✏️', text: 'Gestion de contenu simple' },
+        { emoji: '🗺️', text: 'Cartes intéractives' },
+        { emoji: '📝', text: 'Formulaires de contact' },
+        { emoji: '🔗', text: 'Connexions externes (YouTube, blog, calendriers...)' },
+        { emoji: '👤', text: 'Espace membre et favoris' },
+        { emoji: '🤖', text: 'Chatbot Botler 1 mois offert' },
+        { emoji: '🎨', text: 'Templates design professionnels' },
+        { emoji: '🛟', text: 'Support + maintenance' },
+        { emoji: '🔍', text: 'SEO interne optimisé' },
+        { emoji: '📊', text: 'Statistiques et analytics' },
+        { emoji: '🌍', text: 'Compatibilité multi-langues' }
+      ]
+    },
+    capabilities: {
+      title: 'Tout ce dont vous avez besoin',
+      items: [
+        {
+          emoji: '📝',
+          title: 'Contenu toujours à jour',
+          description: 'Mettez à jour votre contenu facilement grâce à notre équipe.'
+        },
+        {
+          emoji: '📸',
+          title: 'Galerie & Vidéos',
+          description: 'Présentez vos produits et services avec des médias riches.'
+        },
+        {
+          emoji: '🛒',
+          title: 'E-commerce simple',
+          description: 'Vendez vos produits ou abonnements directement dans l\'app.'
+        },
+        {
+          emoji: '📊',
+          title: 'CRM Ready',
+          description: 'Gérez vos contacts et relations clients efficacement.'
+        },
+        {
+          emoji: '📍',
+          title: 'Notifications géolocalisées',
+          description: 'Envoyez des messages ciblés selon la localisation.'
+        },
+        {
+          emoji: '📅',
+          title: 'Calendrier & Réservation',
+          description: 'Permettez à vos clients de réserver directement.'
+        },
+        {
+          emoji: '👑',
+          title: 'Espace VIP',
+          description: 'Créez des contenus exclusifs pour vos membres premium.'
+        },
+        {
+          emoji: '💬',
+          title: 'Communauté',
+          description: 'Chat intégré et système de commentaires pour l\'engagement.'
+        }
+      ]
+    },
+    steps: {
+      title: 'Votre app en 3 étapes',
+      items: [
+        {
+          title: 'Vous nous dites ce que vous voulez',
+          description: 'Remplissez notre formulaire de contact avec vos besoins, contenus et objectifs.'
+        },
+        {
+          title: 'Nous créons votre app en 7 jours',
+          description: 'Notre équipe design et développe votre application personnalisée en une semaine.'
+        },
+        {
+          title: 'Vous validez → vous payez',
+          description: 'Testez votre app complète. Vous payez 249€ uniquement si elle vous convient.'
+        }
+      ]
+    },
+    sectors: {
+      title: 'Des apps pour tous les secteurs',
+      items: [
+        {
+          title: 'Agences de voyage',
+          quote: '“Nos clients réservent leurs circuits et reçoivent les infos clés même hors connexion.”'
+        },
+        {
+          title: 'Domaines viticoles',
+          quote: '“Visites guidées, boutique, expéditions : tout est accessible dans l\'app en un clic.”'
+        },
+        {
+          title: 'Commerces',
+          quote: '“Push promos, click & collect, fidélité : notre app booste les ventes récurrentes.”'
+        },
+        {
+          title: 'Offices de tourisme',
+          quote: '“Informations, agenda, cartes : nos visiteurs ne se perdent plus.”'
+        },
+        {
+          title: 'Associations',
+          quote: '“Communication simple avec nos membres et diffusion des actualités en temps réel.”'
+        },
+        {
+          title: 'Immobilier',
+          quote: '“Nos biens sont consultables en mobilité, avec formulaires et favoris intégrés.”'
+        }
+      ]
+    },
+    faq: [
+      {
+        question: 'Est-ce vraiment 249€ pour toujours ?',
+        answer: 'Oui. 249€ payés une seule fois, sans abonnement mensuel ni annuel. Votre application reste en ligne à vie.'
+      },
+      {
+        question: 'Combien de temps pour recevoir mon app ?',
+        answer: 'Nous livrons sous 7 jours ouvrés maximum. Vous recevez une version complète à tester avant publication.'
+      },
+      {
+        question: 'Puis-je tester avant de payer ?',
+        answer: 'Absolument. Vous validez les fonctionnalités, le design et les contenus avant de procéder au paiement.'
+      },
+      {
+        question: 'Est-ce compatible iPhone et Android ?',
+        answer: 'Oui, l\'offre inclut la publication sur l\'App Store et le Play Store sans surcoût.'
+      },
+      {
+        question: "Et si je n'ai pas beaucoup de contenu ?",
+        answer: 'Nous vous aidons à structurer vos informations et à créer les textes nécessaires.'
+      },
+      {
+        question: 'Puis-je faire évoluer mon application ?',
+        answer: 'Oui. Notre équipe peut ajouter de nouvelles fonctionnalités ou sections selon vos besoins futurs.'
+      },
+      {
+        question: 'Ai-je la main sur les mises à jour ?',
+        answer: 'Vous disposez d\'une interface simple pour gérer votre contenu, vos médias et vos notifications.'
+      },
+      {
+        question: 'Est-ce adapté aux petites structures ?',
+        answer: 'C\'est exactement l\'objectif : rendre les applications natives accessibles aux TPE, PME, associations et indépendants.'
+      }
+    ],
+    cta: {
+      title: 'Prêt à lancer votre application mobile ?',
+      subtitle: 'Rejoignez les structures qui utilisent déjà Botler360 pour booster leur présence sur mobile.',
+      button: 'Demander mon application'
+    },
+    seo: {
+      title: 'Applications mobiles | Botler 360',
+      description:
+        'Application mobile iOS & Android prête en 7 jours pour 249€ : push notifications, contenus offline, e-commerce, support inclus et test avant paiement.',
+      serviceName: 'Application mobile Botler 360',
+      serviceDescription:
+        "Création d'une application mobile native iOS et Android à 249€, livraison en 7 jours, push notifications illimitées et support inclus."
+    }
+  },
+  en: {
+    hero: {
+      title: 'Your mobile app, ready in 7 days.',
+      subtitle: 'For only €249.',
+      description:
+        'A professional iOS and Android app delivered fast, tested before payment, and yours for life with no hidden fees.',
+      cta: 'Request my app',
+      badge: 'Digital transformation is for everyone.'
+    },
+    highlights: [
+      {
+        title: 'Lowest price on the market',
+        description: '€249 to build your app. No monthly subscription, no hidden charges.'
+      },
+      {
+        title: 'Express delivery',
+        description: 'Your application goes live in one week maximum.'
+      },
+      {
+        title: 'Total transparency',
+        description: 'One-time payment for lifetime access (store listing fees remain under your account).'        
+      },
+      {
+        title: 'Zero risk',
+        description: 'You test the full app before paying a single euro.'
+      }
+    ],
+    benefits: {
+      title: 'Why launch a mobile app?',
+      subtitle:
+        'Botler360 makes native apps accessible to small businesses, creators, and local organisations.',
+      items: [
+        {
+          title: 'Push notifications',
+          description: 'Speak directly to your customers with targeted messages.'
+        },
+        {
+          title: 'Loyalty',
+          description: 'Keep customers engaged with a constant presence on their phone.'
+        },
+        {
+          title: 'Offline access',
+          description: 'Deliver your key content even without an internet connection.'
+        },
+        {
+          title: 'Professional image',
+          description: 'Strengthen your credibility with an app that matches your brand.'
+        },
+        {
+          title: 'Instant access',
+          description: "Your brand sits on your customers' home screens for instant access."        
+        },
+        {
+          title: 'Higher engagement',
+          description: 'Apps drive more interactions and conversions than classic websites.'
+        }
+      ]
+    },
+    promise: {
+      title: 'Why Botler360?',
+      subtitle: 'Premium technology finally within reach.',
+      items: [
+        '€249 for life while other providers charge thousands or recurring subscriptions.',
+        'Native iOS and Android publication included.',
+        'Delivery guaranteed within seven business days.',
+        '100% tailored to your brand, content, and identity.',
+        'Full test version shared before you commit financially.',
+        'Support and maintenance included with no hidden extras.',
+        'Reliable, scalable technology ready for your growth.',
+        'Trusted by agencies, wineries, tourism boards, and local shops.'
+      ]
+    },
+    deliverables: {
+      title: 'Everything included for €249',
+      subtitle: 'Pay once. Keep it forever. No hidden fees.',
+      items: [
+        'App Store and Play Store deployment assistance',
+        '500,000 push notifications per month included',
+        'Simple, intuitive content management',
+        'Interactive maps and geolocation',
+        'Contact and lead capture forms',
+        'External connections (YouTube, blogs, calendars...)',
+        'Member area with favourites and private access',
+        'Botler chatbot offered for one month',
+        'Professional, brandable design templates',
+        'Support and maintenance included',
+        'Optimised in-app SEO',
+        'Real-time analytics and dashboards',
+        'Multilingual compatibility'
+      ]
+    },
+    capabilities: {
+      title: 'Everything your app needs',
+      items: [
+        {
+          title: 'Always up to date',
+          description: 'Our team helps you keep your sections fresh with new content.'
+        },
+        {
+          title: 'Media-rich galleries',
+          description: 'Showcase products, events, and stories with photos and videos.'
+        },
+        {
+          title: 'Lightweight e-commerce',
+          description: 'Sell products, memberships, or services directly inside the app.'
+        },
+        {
+          title: 'CRM ready',
+          description: 'Sync contacts and manage customer relationships with ease.'
+        },
+        {
+          title: 'Geo-targeted notifications',
+          description: 'Send messages triggered by your users\' location.'
+        },
+        {
+          title: 'Calendar & booking',
+          description: 'Let customers book appointments or visits in a few taps.'
+        },
+        {
+          title: 'VIP spaces',
+          description: 'Create premium areas with exclusive content and offers.'
+        },
+        {
+          title: 'Community tools',
+          description: 'Built-in chat, comments, and engagement features to grow your audience.'
+        }
+      ]
+    },
+    steps: {
+      title: 'Your app in three steps',
+      items: [
+        {
+          title: 'Tell us what you need',
+          description: 'Share your goals, content, and target audience through our contact form.'
+        },
+        {
+          title: 'We build it in seven days',
+          description: 'Our team designs and develops your app in one week, aligned with your brand.'
+        },
+        {
+          title: 'You approve → you pay',
+          description: 'Test the full experience. You only pay €249 once you are satisfied.'
+        }
+      ]
+    },
+    sectors: {
+      title: 'Apps for every industry',
+      items: [
+        {
+          title: 'Travel agencies',
+          quote: '“Clients explore tours, book trips, and access itineraries offline.”'
+        },
+        {
+          title: 'Wineries',
+          quote: '“Guided tastings, online shop, shipping: everything is one tap away.”'
+        },
+        {
+          title: 'Retail stores',
+          quote: '“Promo pushes, click & collect, loyalty: the app drives repeat sales.”'
+        },
+        {
+          title: 'Tourism boards',
+          quote: '“Information, agenda, maps: visitors stay guided at all times.”'
+        },
+        {
+          title: 'Associations',
+          quote: '“Effortless member communication and real-time news updates.”'
+        },
+        {
+          title: 'Real estate',
+          quote: '“Property catalogues with forms, favourites, and instant enquiries.”'
+        }
+      ]
+    },
+    faq: [
+      {
+        question: 'Is it really €249 forever?',
+        answer: 'Yes. Pay €249 once, no monthly or yearly subscription. Your app stays live for life.'
+      },
+      {
+        question: 'How long before my app is ready?',
+        answer: 'We deliver within seven business days. You get a full test build before publication.'
+      },
+      {
+        question: 'Can I test it before paying?',
+        answer: 'Definitely. You review features, design, and content before making any payment.'
+      },
+      {
+        question: 'Is it compatible with iPhone and Android?',
+        answer: 'Yes, we handle publishing to both the App Store and Google Play at no extra cost.'
+      },
+      {
+        question: "What if I don't have much content?",
+        answer: 'We help you structure information and create the copy you need.'
+      },
+      {
+        question: 'Can the app evolve later?',
+        answer: 'Yes. Our team can add new features or sections whenever you need them.'
+      },
+      {
+        question: 'Can I manage updates myself?',
+        answer: 'You get an easy-to-use dashboard to update content, media, and notifications.'
+      },
+      {
+        question: 'Is it suitable for small organisations?',
+        answer: 'Exactly. The offer is built for small businesses, associations, and independents.'
+      }
+    ],
+    cta: {
+      title: 'Ready to launch your mobile app?',
+      subtitle: 'Join the organisations already using Botler360 to boost their mobile presence.',
+      button: 'Request my app'
+    },
+    seo: {
+      title: 'Mobile Applications | Botler 360',
+      description:
+        'iOS and Android app delivered in seven days for €249: push notifications, offline content, e-commerce, included support, and test-before-you-pay promise.',
+      serviceName: 'Botler 360 Mobile Application',
+      serviceDescription:
+        'Creation of a native iOS and Android application for €249, seven-day delivery, push notifications included, and ongoing support.'
+    }
+  }
+};
+
+const ApplicationsMobiles = () => {
+  const { language } = useLanguage();
+  const page = mobileAppContent[language] ?? mobileAppContent.fr;
+  const canonicalUrl = buildCanonicalUrl('/applications-mobiles');
+  const appendLangParam = (url, lang) => {
+    try {
+      const parsed = new URL(url);
+      parsed.searchParams.set('lang', lang);
+      return parsed.toString();
+    } catch (error) {
+      return url;
+    }
+  };
+  const alternateUrls = {
+    fr: appendLangParam(canonicalUrl, 'fr'),
+    en: appendLangParam(canonicalUrl, 'en'),
+    xDefault: canonicalUrl
+  };
+
+  const schema = generateServiceSchema({
+    name: page.seo.serviceName,
+    url: 'https://www.botler360.com/applications-mobiles',
+    description: page.seo.serviceDescription,
+    provider: 'Botler 360',
+    image: 'https://www.botler360.com/BG.png',
+    offers: {
+      price: '249',
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock'
+    },
+    aggregateRating: {
+      ratingValue: 4.9,
+      reviewCount: 68
+    }
+  });
+
+  const faqSchema = generateFAQSchema({ questions: page.faq });
+
+  return (
+    <div className="fade-in bg-gradient-to-b from-[#fff9ed] via-white to-white">
+      <Helmet>
+        <title>{page.seo.title}</title>
+        <meta name="description" content={page.seo.description} />
+        <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="fr-FR" href={alternateUrls.fr} />
+        <link rel="alternate" hrefLang="en-GB" href={alternateUrls.en} />
+        <link rel="alternate" hrefLang="x-default" href={alternateUrls.xDefault} />
+      </Helmet>
+
+      <JsonLd data={schema} />
+      <JsonLd data={faqSchema} />
+
+      <section className="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#fef3c7] via-[#fde68a] to-[#fbbf24] opacity-60" aria-hidden="true"></div>
+        <div className="relative max-w-6xl mx-auto text-center space-y-8">
+          <span className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold uppercase tracking-wide text-[#030259] bg-white/80 rounded-full shadow">
+            {page.hero.badge}
+          </span>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#030259] leading-tight">
+            {page.hero.title}
+            <br />
+            <span className="text-[#f97316]">{page.hero.subtitle}</span>
+          </h1>
+          <p className="max-w-3xl mx-auto text-lg md:text-xl text-[#030259]/80 leading-relaxed">
+            {page.hero.description}
+          </p>
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center bg-[#030259] text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl hover:bg-[#030259]/90 transition-all"
+          >
+            {page.hero.cta}
+          </Link>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {page.highlights.map((item) => (
+            <div
+              key={item.title}
+              className="bg-white rounded-3xl shadow-lg p-8 border border-[#fef3c7] hover:shadow-xl transition-shadow"
+            >
+              <h3 className="text-xl font-semibold text-[#030259] mb-3 leading-snug">{item.title}</h3>
+              <p className="text-[#030259]/80 leading-relaxed text-sm md:text-base">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white/70">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center space-y-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#030259]">{page.benefits.title}</h2>
+            <p className="text-[#030259]/80 max-w-3xl mx-auto text-lg leading-relaxed">{page.benefits.subtitle}</p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {page.benefits.items.map((item) => (
+              <div key={item.title} className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow border border-gray-100">
+                <h3 className="text-lg font-semibold text-[#030259] mb-2">{item.title}</h3>
+                <p className="text-[#030259]/80 text-sm leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto bg-gradient-to-br from-[#fef3c7] via-[#fde68a] to-[#fcd34d] rounded-3xl p-10 shadow-xl space-y-6">
+          <h2 className="text-3xl font-bold text-[#030259] text-center">{page.promise.title}</h2>
+          <p className="text-[#030259]/80 text-center max-w-3xl mx-auto">{page.promise.subtitle}</p>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {page.promise.items.map((item) => (
+              <li key={item} className="flex items-start space-x-3 text-[#030259]">
+                <span className="mt-1 text-[#030259]">•</span>
+                <span className="text-sm md:text-base leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="text-center space-y-3">
+            <h2 className="text-3xl font-bold text-[#030259]">{page.deliverables.title}</h2>
+            <p className="text-[#030259]/70">{page.deliverables.subtitle}</p>
+          </div>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {page.deliverables.items.map((item) => (
+              <li key={item} className="flex items-start space-x-3 bg-[#f8fafc] rounded-2xl px-5 py-4 shadow-sm">
+                <span className="mt-1 text-[#f97316]">●</span>
+                <span className="text-[#030259]/85 text-sm md:text-base leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#fff7ed]">
+        <div className="max-w-6xl mx-auto space-y-10">
+          <h2 className="text-3xl font-bold text-[#030259] text-center">{page.capabilities.title}</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {page.capabilities.items.map((item) => (
+              <div key={item.title} className="bg-white/80 backdrop-blur rounded-3xl p-6 shadow-lg border border-white/60">
+                <h3 className="text-lg font-semibold text-[#030259] mb-2">{item.title}</h3>
+                <p className="text-[#030259]/75 text-sm leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto space-y-10">
+          <h2 className="text-3xl font-bold text-[#030259] text-center">{page.steps.title}</h2>
+          <ol className="space-y-6">
+            {page.steps.items.map((item, index) => (
+              <li key={item.title} className="bg-white rounded-3xl shadow-lg p-6 flex gap-4 items-start border border-gray-100">
+                <span className="text-2xl font-bold text-[#f97316] w-10">{index + 1}</span>
+                <div className="space-y-1">
+                  <h3 className="text-lg font-semibold text-[#030259]">{item.title}</h3>
+                  <p className="text-[#030259]/75 text-sm md:text-base leading-relaxed">{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <h2 className="text-3xl font-bold text-[#030259] text-center">{page.sectors.title}</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {page.sectors.items.map((item) => (
+              <div key={item.title} className="bg-gradient-to-br from-white via-[#fffaf0] to-[#fef3c7] rounded-3xl p-6 shadow-lg border border-[#fde68a]/60">
+                <h3 className="text-lg font-semibold text-[#030259] mb-3">{item.title}</h3>
+                <p className="text-[#030259]/70 italic leading-relaxed text-sm">{item.quote}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#f8fafc]">
+        <div className="max-w-4xl mx-auto space-y-8">
+          <h2 className="text-3xl font-bold text-center text-[#030259]">FAQ</h2>
+          <div className="space-y-4">
+            {page.faq.map((item, index) => (
+              <details
+                key={item.question}
+                className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
+                open={index === 0}
+              >
+                <summary className="font-semibold text-lg text-[#030259] cursor-pointer flex items-center">
+                  <span>{item.question}</span>
+                </summary>
+                <p className="mt-4 text-[#030259]/75 leading-relaxed whitespace-pre-line text-sm md:text-base">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto bg-gradient-to-br from-[#fef3c7] via-[#fde68a] to-[#fbbf24] rounded-3xl p-12 text-center shadow-2xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#030259] mb-4">{page.cta.title}</h2>
+          <p className="text-[#030259]/80 mb-6 text-lg leading-relaxed">{page.cta.subtitle}</p>
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center bg-[#030259] text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg hover:bg-[#030259]/90 transition-all"
+          >
+            {page.cta.button}
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default ApplicationsMobiles;

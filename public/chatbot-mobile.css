@@ -1,0 +1,149 @@
+/* Mobile-only adjustments for the embedded Digital Hawk chatbot.
+   Color styling is now entirely delegated to the provider's snippet. */
+
+/* Improve contrast for chatbot bubble text */
+#digitalhawk-chatbot-container,
+#digitalhawk-chatbot-container * {
+  text-shadow: none !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+#digitalhawk-chatbot-container .digitalhawk-chatbot-message,
+#digitalhawk-chatbot-container .chatbot-bubble,
+#digitalhawk-chatbot-container .digitalhawk-chatbot-bubble,
+#digitalhawk-chatbot-container .bubble-message,
+#digitalhawk-chatbot-container [class*="chatbot-message"],
+#digitalhawk-chatbot-container [class*="bubble-message"],
+#digitalhawk-chatbot-container [class*="bot-message"],
+#digitalhawk-chatbot-container [data-origin="bot"],
+#digitalhawk-chatbot-container [data-sender="bot"] {
+  background: #3c3d99 !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.2) !important;
+  color: #ffffff !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+#digitalhawk-chatbot-container .digitalhawk-chatbot-message *,
+#digitalhawk-chatbot-container .bubble-message *,
+#digitalhawk-chatbot-container [class*="chatbot-message"] *,
+#digitalhawk-chatbot-container [class*="bubble-message"] * {
+  color: inherit !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+body > .bubble-message {
+  background: #3c3d99 !important;
+  color: #ffffff !important;
+}
+
+#digitalhawk-chatbot-container .digitalhawk-chatbot-message a,
+#digitalhawk-chatbot-container .bubble-message a,
+#digitalhawk-chatbot-container [class*="chatbot-message"] a,
+#digitalhawk-chatbot-container [class*="bubble-message"] a {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+#digitalhawk-chatbot-container .digitalhawk-chatbot-message[data-origin="user"],
+#digitalhawk-chatbot-container .digitalhawk-chatbot-message.user,
+#digitalhawk-chatbot-container .digitalhawk-chatbot-message--user,
+#digitalhawk-chatbot-container .digitalhawk-chatbot-message--self,
+#digitalhawk-chatbot-container .bubble-message[data-origin="user"],
+#digitalhawk-chatbot-container .bubble-message.user,
+#digitalhawk-chatbot-container [data-origin="user"],
+#digitalhawk-chatbot-container [data-sender="user"],
+#digitalhawk-chatbot-container [class*="user-message"] {
+  background: #f4f4f5 !important;
+  border: 1px solid rgba(17, 24, 39, 0.12) !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+
+#digitalhawk-chatbot-container .digitalhawk-chatbot-quick-reply,
+#digitalhawk-chatbot-container [class*="quick-reply"],
+#digitalhawk-chatbot-container [class*="QuickReply"] {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+#digitalhawk-chatbot-container .digitalhawk-chatbot-quick-reply:hover,
+#digitalhawk-chatbot-container [class*="quick-reply"]:hover,
+#digitalhawk-chatbot-container [class*="QuickReply"]:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #111827 !important;
+}
+
+/* Reduce launcher/chat window size on small screens */
+@media (max-width: 640px) {
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-launcher {
+    width: 50px !important;
+    height: 50px !important;
+    bottom: 15px !important;
+    right: 15px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+  }
+  
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-container {
+    width: 95% !important;
+    max-width: 350px !important;
+    max-height: 80vh !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    border-radius: 10px !important;
+  }
+  
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-header {
+    padding: 8px 12px !important;
+  }
+  
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-messages {
+    padding: 10px !important;
+  }
+  
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-input {
+    padding: 8px !important;
+  }
+  
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-input input {
+    font-size: 14px !important;
+    padding: 8px 10px !important;
+  }
+  
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-message {
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* Extra-small screens: full-width experience */
+@media (max-width: 375px) {
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-launcher {
+    width: 45px !important;
+    height: 45px !important;
+    bottom: 10px !important;
+    right: 10px !important;
+  }
+  
+  #digitalhawk-chatbot-container .digitalhawk-chatbot-container {
+    max-width: 100% !important; 
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    top: 0 !important;
+    border-radius: 0 !important;
+  }
+}

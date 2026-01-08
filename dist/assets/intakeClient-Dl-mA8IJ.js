@@ -1,0 +1,1 @@
+const t="https://script.google.com/macros/s/AKfycbzjafCmJHpwffSjCKasucG0JakGT_jrY6y7XcAjz3RTDkw1uY6fKUV8pjJWvsL6wfaj/exec",s="/api/intake/lead";async function o(a){try{await fetch(s,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(a)})}catch(e){console.error("Intake lead submission failed",e)}}export{t as G,o as s};
