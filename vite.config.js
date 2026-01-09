@@ -2,8 +2,6 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
-// import prerender from '@prerenderer/rollup-plugin'
-// import Renderer from '@prerenderer/renderer-puppeteer'
 
 const prerenderRoutes = [
   '/',
@@ -29,20 +27,6 @@ export default defineConfig(({ command }) => {
     plugins: [
       react(),
       tailwindcss(),
-      // Prerender désactivé temporairement pour le build sans Chrome
-      // ...(isBuild
-      //   ? [
-      //       prerender({
-      //         staticDir: path.resolve(__dirname, 'dist'),
-      //         routes: prerenderRoutes,
-      //         renderer: new Renderer({
-      //           headless: true,
-      //           renderAfterDocumentEvent: 'prerender-ready',
-      //           args: ['--no-sandbox', '--disable-setuid-sandbox'],
-      //         }),
-      //       }),
-      //     ]
-      //   : []),
     ],
     resolve: {
       alias: {
@@ -51,7 +35,7 @@ export default defineConfig(({ command }) => {
     },
     server: {
       host: '0.0.0.0',
-      allowedHosts: 'all',
+      allowedHosts: true,
       proxy: {
         '/chatbot-api': {
           target: 'https://chatbot-bestoftours.fly.dev',

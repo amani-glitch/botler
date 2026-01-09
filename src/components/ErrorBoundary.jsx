@@ -12,6 +12,8 @@ export default class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('Error caught by boundary:', error, errorInfo);
+    // Store error for display
+    this.setState({ errorDetails: error?.toString() + '\n' + errorInfo?.componentStack });
   }
 
   render() {
@@ -31,6 +33,11 @@ export default class ErrorBoundary extends React.Component {
             >
               Retour à l'accueil
             </button>
+            {this.state.errorDetails && (
+              <pre className="mt-4 p-4 bg-red-100 text-red-800 text-left text-xs overflow-auto max-h-64 rounded">
+                {this.state.errorDetails}
+              </pre>
+            )}
           </div>
         </div>
       );

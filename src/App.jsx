@@ -2,16 +2,17 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 
-// Components
+// Components - Using new modern versions
 import ErrorBoundary from './components/ErrorBoundary';
-import Header from './components/Header';
-import Footer from './components/Footer';
+import HeaderNew from './components/HeaderNew';
+import FooterNew from './components/FooterNew';
 import ScrollToTop from './components/ScrollToTop';
 import Analytics from './components/Analytics';
 import CookieConsentBlocker from './components/CookieConsentBlocker';
 
-// Pages
-import Home from './pages/Home';
+// Pages - Using new modern Home
+import HomeNew from './pages/HomeNew';
+// import Home from './pages/Home';
 
 const Chatbots = lazy(() => import('./pages/Chatbots.jsx'));
 const Tourisme = lazy(() => import('./pages/Tourisme.jsx'));
@@ -40,9 +41,10 @@ const FaqSitesWeb = lazy(() => import('./pages/FaqSitesWeb.jsx'));
 import './App.css';
 import './styles/responsive.css';
 import './styles/tarteaucitron-mobile.css';
+import './styles/design-system.css';
 
 const primaryRoutes = [
-  { path: '/', component: Home, includeIndexHtml: true, wrapWithLayout: false },
+  { path: '/', component: HomeNew, includeIndexHtml: true, wrapWithLayout: false },
   { path: '/chatbots', component: Chatbots },
   { path: '/tourisme', component: Tourisme },
   { path: '/viticulture', component: Viticulture },
@@ -66,10 +68,22 @@ const primaryRoutes = [
   { path: '/privacy', component: PolitiqueConfidentialite },
 ];
 
-const renderWithLayout = (Component, wrapWithLayout = true, fallbackLabel = 'Chargement...') => (
-  <Suspense fallback={<div className="p-12 text-center" role="status">{fallbackLabel}</div>}>
+// Modern loading spinner
+const LoadingSpinner = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="relative">
+      <div className="w-16 h-16 border-4 border-indigo-200 rounded-full animate-spin border-t-indigo-600"></div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+);
+
+const renderWithLayout = (Component, wrapWithLayout = true) => (
+  <Suspense fallback={<LoadingSpinner />}>
     {wrapWithLayout ? (
-      <div className="page-layout">
+      <div className="page-layout-new">
         <Component />
       </div>
     ) : (
@@ -93,7 +107,6 @@ function IndexHtmlRedirect() {
 function App() {
   const [cookieConsentGiven, setCookieConsentGiven] = useState(false);
 
-  // Vérifier au chargement si le consentement a déjà été donné
   useEffect(() => {
     if (typeof window === 'undefined') {
       return;
@@ -149,7 +162,6 @@ function App() {
         }
 
         const listener = (event) => {
-          // Ne pas empêcher le comportement par défaut si c'est un lien
           if (element.tagName !== 'A') {
             event.preventDefault();
           }
@@ -162,11 +174,9 @@ function App() {
 
         element.dataset.botlerCookieBound = 'true';
         
-        // Ajouter les event listeners pour mobile ET desktop
         element.addEventListener('click', listener, { passive: false });
         element.addEventListener('touchend', listener, { passive: false });
         
-        // S'assurer que l'élément est cliquable
         element.style.pointerEvents = 'auto';
         element.style.cursor = 'pointer';
         
@@ -178,13 +188,11 @@ function App() {
       if (!window.tarteaucitron?.userInterface) {
         return;
       }
-      // Boutons d'acceptation/refus
       addListener('.tarteaucitronAllow', handleAllowAll);
       addListener('.tarteaucitronAllowAll', handleAllowAll);
       addListener('.tarteaucitronDeny', handleDenyAll);
       addListener('.tarteaucitronDenyAll', handleDenyAll);
       
-      // Boutons de personnalisation (ouvrent le panneau de configuration)
       addListener('.tarteaucitronPersonalize', () => {
         const ui = window.tarteaucitron?.userInterface;
         if (ui && typeof ui.openPanel === 'function') {
@@ -198,13 +206,11 @@ function App() {
         }
       });
       
-      // Boutons de fermeture/sauvegarde
       addListener('.tarteaucitronSave', handleSave);
       addListener('.tarteaucitronClose', handleSave);
       addListener('.tarteaucitronClosePanel', handleSave);
       addListener('#tarteaucitronClosePanel', handleSave);
       
-      // Boutons avec attribut onclick
       addListener('button[onclick*="tarteaucitron"]', () => {});
       addListener('a[onclick*="tarteaucitron"]', () => {});
     };
@@ -247,52 +253,41 @@ function App() {
         <Analytics />
         <ScrollToTop />
         <ErrorBoundary>
-          {/* DÉSACTIVÉ - Le popup tarteaucitron suffit, pas besoin de bloquer le site */}
-          {/* {!cookieConsentGiven && (
-            <CookieConsentBlocker onConsentGiven={() => setCookieConsentGiven(true)} />
-          )} */}
-          <div className="min-h-screen flex flex-col">
-            <Header />
-            <main className="flex-grow page-shell">
-              <div className="page-shell__backdrop" aria-hidden="true"></div>
-              <div className="page-shell__content">
-                <Routes>
-                  {primaryRoutes.map(({ path, component: Component, wrapWithLayout = true }) => (
-                    <Route key={path} path={path} element={renderWithLayout(Component, wrapWithLayout)} />
-                  ))}
+          <div className="min-h-screen flex flex-col bg-white">
+            <HeaderNew />
+            <main className="flex-grow pt-20">
+              <Routes>
+                {primaryRoutes.map(({ path, component: Component, wrapWithLayout = true }) => (
+                  <Route key={path} path={path} element={renderWithLayout(Component, wrapWithLayout)} />
+                ))}
 
-                  {primaryRoutes
-                    .filter(({ includeIndexHtml = true }) => includeIndexHtml)
-                    .map(({ path, component: Component, wrapWithLayout = true }) => {
-                      const indexPath = path === '/' ? '/index.html' : `${path}/index.html`;
-                      return (
-                        <Route
-                          key={`${path}-index`}
-                          path={indexPath}
-                          element={renderWithLayout(Component, wrapWithLayout)}
-                        />
-                      );
-                    })}
+                {primaryRoutes
+                  .filter(({ includeIndexHtml = true }) => includeIndexHtml)
+                  .map(({ path, component: Component, wrapWithLayout = true }) => {
+                    const indexPath = path === '/' ? '/index.html' : `${path}/index.html`;
+                    return (
+                      <Route
+                        key={`${path}-index`}
+                        path={indexPath}
+                        element={renderWithLayout(Component, wrapWithLayout)}
+                      />
+                    );
+                  })}
 
-                  <Route path="/responsive-demo" element={renderWithLayout(ResponsiveDemo)} />
-                  <Route path="/responsive-demo/index.html" element={renderWithLayout(ResponsiveDemo)} />
+                <Route path="/responsive-demo" element={renderWithLayout(ResponsiveDemo)} />
+                <Route path="/responsive-demo/index.html" element={renderWithLayout(ResponsiveDemo)} />
 
-                  {/* Route developpeur uniquement - ne sera jamais exposee en production */}
-                  {process.env.NODE_ENV === 'development' && (
-                    <Route
-                      path="/dev"
-                      element={renderWithLayout(DevPage, true, 'Chargement de la page dev...')}
-                    />
-                  )}
+                {process.env.NODE_ENV === 'development' && (
+                  <Route
+                    path="/dev"
+                    element={renderWithLayout(DevPage, true)}
+                  />
+                )}
 
-                  <Route path="*" element={<IndexHtmlRedirect />} />
-                </Routes>
-              </div>
+                <Route path="*" element={<IndexHtmlRedirect />} />
+              </Routes>
             </main>
-            <Footer />
-            
-            {/* Outils de développement complètement désactivés */}
-            {/* Aucun outil SEO ne sera chargé */}
+            <FooterNew />
           </div>
         </ErrorBoundary>
       </Router>
@@ -301,4 +296,3 @@ function App() {
 }
 
 export default App;
-
